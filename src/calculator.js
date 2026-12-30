@@ -1,6 +1,8 @@
 const INVALID_EXPRESSION = "Invalid Expression";
 const MAX_LITERAL_DIGITS = 5;
 
+class InvalidExpressionError extends Error {}
+
 class ExpressionParser {
   constructor(source) {
     this.source = source;
@@ -12,7 +14,7 @@ class ExpressionParser {
     this.skipSpaces();
 
     if (this.position !== this.source.length) {
-      throw new Error(INVALID_EXPRESSION);
+      throw new InvalidExpressionError(INVALID_EXPRESSION);
     }
 
     return expression;
@@ -68,7 +70,7 @@ class ExpressionParser {
       this.skipSpaces();
 
       if (this.source[this.position] !== ")") {
-        throw new Error(INVALID_EXPRESSION);
+        throw new InvalidExpressionError(INVALID_EXPRESSION);
       }
 
       this.position += 1;
@@ -87,13 +89,13 @@ class ExpressionParser {
 
       const value = this.source.slice(start, this.position);
       if (value.length > MAX_LITERAL_DIGITS) {
-        throw new Error(INVALID_EXPRESSION);
+        throw new InvalidExpressionError(INVALID_EXPRESSION);
       }
 
       return { type: "integer", value };
     }
 
-    throw new Error(INVALID_EXPRESSION);
+    throw new InvalidExpressionError(INVALID_EXPRESSION);
   }
 
   createBinaryExpression(operator, left, right) {
@@ -117,7 +119,11 @@ function parseExpression(source) {
       status: "valid",
       ast: new ExpressionParser(source).parse(),
     };
-  } catch {
+  } catch (error) {
+    if (!(error instanceof InvalidExpressionError)) {
+      throw error;
+    }
+
     return {
       status: "invalid",
       message: INVALID_EXPRESSION,

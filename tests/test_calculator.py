@@ -82,6 +82,38 @@ def test_FR4_T4_accepts_plain_integer_literals_within_digit_limit():
     }
 
 
+def test_FR4_FR6_unexpected_parser_errors_propagate_instead_of_becoming_invalid():
+    script = """
+const { parseExpression } = require("./src/calculator.js");
+const originalSlice = String.prototype.slice;
+String.prototype.slice = () => { throw new TypeError("unexpected parser failure"); };
+try {
+  let outcome;
+  try {
+    parseExpression("1");
+    outcome = { status: "returned" };
+  } catch (error) {
+    outcome = { status: "thrown", name: error.name, message: error.message };
+  }
+  process.stdout.write(JSON.stringify(outcome));
+} finally {
+  String.prototype.slice = originalSlice;
+}
+"""
+    completed = subprocess.run(
+        ["node", "-e", script],
+        capture_output=True,
+        check=True,
+        text=True,
+    )
+
+    assert json.loads(completed.stdout) == {
+        "status": "thrown",
+        "name": "TypeError",
+        "message": "unexpected parser failure",
+    }
+
+
 @pytest.mark.parametrize(
     "source",
     [
