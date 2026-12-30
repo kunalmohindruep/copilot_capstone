@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "hooks": {
+    "PreToolUse": [
+      { "type": "command", "command": "python3 scripts/agent_tool_use_safety_script.py", "windows": "python scripts/agent_tool_use_safety_script.py", "timeout": 15 }
+    ]
+  }
+}

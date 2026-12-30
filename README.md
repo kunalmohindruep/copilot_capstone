@@ -35,4 +35,4 @@ If you move `src/` or `tests/`, also update `applyTo` in `.github/instructions/`
 ## Limits
 - Subagents and hooks depend on your VS Code version and organisation settings. Check both work before a demo.
 - "Wait for approval" is an instruction to the model, not an enforced gate. Watch each stage.
-- `guard.py` catches only a few obvious patterns.
+- `agent_tool_use_safety_script.py` catches only a few obvious patterns.

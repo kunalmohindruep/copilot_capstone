@@ -1,4 +1,4 @@
-"""PreToolUse hook: block secrets and destructive commands (exit code 2 = deny)."""
+"""PreToolUse safety hook: block secrets and destructive commands (exit code 2 = deny)."""
 import json
 import re
 import sys
