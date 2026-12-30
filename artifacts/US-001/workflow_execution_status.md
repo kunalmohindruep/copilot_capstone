@@ -1,5 +1,6 @@
 stage: Implementation
-state: in_progress
+state: awaiting_approval
+next_task: IMP-003
 approved_on: 2026-12-30
 history:
   - stage: Requirements
@@ -23,5 +24,13 @@ history:
     approved_on: 2026-12-30
   - stage: Implementation
     task: IMP-001
+    state: done
+    completed_on: 2026-12-30
+  - stage: Implementation
+    task: IMP-002
+    state: approved
+    approved_on: 2026-12-30
+  - stage: Implementation
+    task: IMP-002
     state: done
     completed_on: 2026-12-30
