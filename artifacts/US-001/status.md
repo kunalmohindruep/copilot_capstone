@@ -1,4 +1,6 @@
 stage: pull_request
-state: in_progress
-approved_on: null
-reason: User approved the PR draft and remaining PR actions; creating a feature branch, committing scoped workspace changes, and opening the PR.
+state: completed
+approved_on: user-approved
+reason: Scoped changes committed and pushed; pull request created against main.
+pr_number: 1
+pr_url: https://github.com/kunalmohindruep/copilot_capstone/pull/1

@@ -20,7 +20,7 @@ Added a basic browser-based calculator that validates and evaluates expressions 
 - The accepted UI coverage gap remains; FR-1/FR-7 and related visible-result behavior are only partially verified.
 - Architecture test-matrix IDs T-010 (broader modulo-by-zero cases), T-011 (overflow/non-finite cases), and T-012 (fractional/whole-number decimal-format coverage) remain explicitly deferred. These are deferred test-matrix IDs, not implementation-plan tasks; the implementation plan contains T-001 through T-009 only. Existing unit coverage includes some related cases, but the deferred scope is not represented as fully covered.
 - `pip-audit` did not run successfully because it was unavailable.
-- PR number/URL: **Not Found** — no PR has been created.
+- PR number/URL: https://github.com/kunalmohindruep/copilot_capstone/pull/1
 - The workspace is on `feature/US-001-basic-bodmas-calculator`; the PR will target `origin/main`.
 
 ## Reviewer Checklist
