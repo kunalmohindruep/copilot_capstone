@@ -5,7 +5,7 @@ import subprocess
 import sys
 
 data = json.load(sys.stdin)
-config = json.loads(pathlib.Path("project.json").read_text(encoding="utf-8"))
+config = json.loads(pathlib.Path("project_settings.json").read_text(encoding="utf-8"))
 if data.get("stop_hook_active") or not any(pathlib.Path(config["tests_dir"]).glob("**/test_*.py")):
     sys.exit(0)
 command = [sys.executable if part == "python" else part for part in config["test_command"]]

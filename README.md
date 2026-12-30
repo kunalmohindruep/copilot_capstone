@@ -25,7 +25,7 @@
 ## Where to change things
 | To change | Edit |
 |---|---|
-| Story, paths, commands | `project.json` |
+| Story, paths, commands | `project_settings.json` |
 | Quality rules | `docs/standards/` |
 | A stage's steps or output layout | `.github/skills/<stage>/` |
 | Who can do what | `.github/agents/` |
