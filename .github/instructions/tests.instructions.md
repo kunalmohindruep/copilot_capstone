@@ -2,4 +2,4 @@
 description: Rules for tests
 applyTo: "tests/**"
 ---
-Follow [testing](../../docs/standards/testing.md).
+Follow [testing](../../reference_docs/standards/testing.md).

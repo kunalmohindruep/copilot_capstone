@@ -2,7 +2,7 @@
   "workspace_root": ".",
   "read_policy": "All skill, instruction, prompt, source, test, and artifact files must be resolved only from workspace_root.",
   "story_id": "US-001",
-  "user_story": "docs/userstory1.md",
+  "user_story": "reference_docs/userstory1.md",
   "artifacts_dir": "artifacts",
   "tests_dir": "tests",
   "test_command": ["python", "-m", "pytest", "-q"],

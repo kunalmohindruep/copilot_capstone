@@ -4,7 +4,7 @@
 1. Update VS Code and sign in to GitHub Copilot. Install Git, Python 3 and GitHub CLI (`gh auth login`).
 2. Copy everything (including `.github`) into a GitHub repo and commit.
 3. `pip install pytest pip-audit`
-4. Add your user story as `docs/user-story.docx`.
+4. Add your user story as `reference_docs/user-story.docx`.
 5. Open the repo root in VS Code and trust the workspace.
 
 ## Run
@@ -26,7 +26,7 @@
 | To change | Edit |
 |---|---|
 | Story, paths, commands | `project_settings.json` |
-| Quality rules | `docs/standards/` |
+| Quality rules | `reference_docs/standards/` |
 | A stage's steps or output layout | `.github/skills/<stage>/` |
 | Who can do what | `.github/agents/` |
 
