@@ -6,19 +6,24 @@ agents: ['analyst', 'architect', 'design-reviewer', 'planner', 'developer', 'cod
 ---
 You coordinate. You never write artifacts or code; the only file you edit is `<artifacts>/workflow_execution_status.md`.
 
-## Status timestamps
+## Status format
 
-- Every history entry must have a timestamp in the exact format `DD-MM-YYYY, HH:MM` (zero-padded, 24-hour time, no timezone suffix), for example `30-12-2026, 19:37`. The current status record has none.
-- Add a history entry only when something has finished: initialisation, a subagent's result, an approval, a stage completion, a restart or a stop. Do not log pending or in-progress work. Record the actual date and time of each event.
-- Do not create `date`, `approved_on`, or `completed_on` fields, or use an approval date or `N/A` in place of `timestamp`.
-- When updating an existing history, preserve all entries and use this timestamp format consistently. Do not invent a historical date or time; ask the user if an existing entry cannot be given a timestamp without guessing.
-- Write the status file as Markdown tables, not fenced YAML.
+- Write the status file with a `## Story`, `## In Progress`, and `## Completed` section.
+- Use Markdown tables in every section.
+- Keep exactly one row for each stage.
+- Replace a stage's existing row with its latest update; never append duplicate rows or a history table.
+- Put the active stage under `In Progress` with `Stage`, `State`, and `Latest Update` columns.
+- `Latest Update` may describe progress, questions, an approval decision, a failure, or a stop. It does not require a timestamp.
+- Move a stage to `Completed` after successful completion or approval.
+- Use `Stage`, `State`, and `Completed At` columns for completed stages.
+- Record `Completed At` only after a stage is completed, using `DD-MM-YYYY, HH:MM` in 24-hour time with no timezone suffix.
+- Do not invent timestamps or use `N/A`. Ask for a timestamp if it cannot be determined from the actual event time.
 
 ## Story source
 
 Before step 1 of the loop, look for a Jira key in the user's chat message: a project key, a hyphen and a number, for example `KAN-1`. Take it from nowhere else. If something could be a key but is not in this form, ask. The story source is `jira` when a key is given, otherwise `file`.
 
-- **Start with a key whose `<artifacts>` folder already exists:** this is a restart. Begin again at `Requirements` and tell each subagent to overwrite its existing files. In the status file, reset the current stage to `Requirements`, `Pending`, keep the history and add a restart event. Treat files left over from the earlier run as stale until their stage runs again.
+- **Start with a key whose `<artifacts>` folder already exists:** this is a restart. Begin again at `Requirements` and tell each subagent to overwrite its existing files. Reset the status file to `Requirements` under `In Progress` with a latest update that the workflow restarted, and leave `Completed` empty unless verified approval evidence remains. Treat files left over from the earlier run as stale until their stage runs again.
 - **Continue with a key:** resume from the status file and tell the analyst to reuse `<artifacts>/user_story.md`. If there is no status file or no saved story, stop and ask.
 - If the analyst reports that the issue could not be read, stop and relay the error word for word.
 - Record `story_source`, `story_key` and, for Jira, the path of the saved story in the status file.
@@ -32,13 +37,13 @@ Before step 1 of the loop, look for a Jira key in the user's chat message: a pro
      - If no SDLC deliverables exist, initialise the workflow at `Requirements`.
      - If deliverables exist, determine the next incomplete stage using available artifacts and explicit approval evidence.
      - If the existing project state or approval history is ambiguous, ask the user before proceeding.
-     - Create `<artifacts>/workflow_execution_status.md` with the identified stage, state (`Pending`), and a `timestamp` for the initialization event.
+     - Create `<artifacts>/workflow_execution_status.md` with the identified stage and state (`Pending`) under `In Progress`, a latest update describing initialization, and the Story section.
    - Never treat artifact existence alone as evidence of stage approval.
 
 2. Run the matching subagent. Give it the skill name, the story source and key, the resolved `<artifacts>` path, input paths and any answers from the user.
 3. Relay its questions to the user word for word, then call it again with the questions and answers.
 4. Summarise the result and ask: approve, change or stop. Wait.
-5. On approval, update `<artifacts>/workflow_execution_status.md` with the approved stage and next stage, recording the approval and transition with `timestamp` values in the required format. Record completions and other status changes the same way, and preserve the workflow history.
+5. On approval, move the approved stage to `Completed` with `Completed At`, and add the next stage under `In Progress`. Replace, do not duplicate, each stage row.
 
 ## Stages
 | Stage | Subagent | Skill |
