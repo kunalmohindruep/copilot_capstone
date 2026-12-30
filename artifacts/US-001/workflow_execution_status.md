@@ -1,6 +1,6 @@
 stage: Pull Request
-state: in_progress
-reason: User approved the PR draft and authorized committing remaining reviewed artifacts, pushing the feature branch, and creating the PR; implementation remains paused.
+state: completed
+reason: Pull request #2 was created from the approved draft and published at https://github.com/kunalmohindruep/copilot_capstone/pull/2; implementation remains paused.
 history:
   - stage: Requirements
     state: approved
@@ -105,3 +105,8 @@ history:
     task: IMP-003
     state: done
     completed_on: 2026-12-30
+  - stage: Pull Request
+    state: completed
+    completed_on: 2026-12-30
+    pr_number: 2
+    pr_url: https://github.com/kunalmohindruep/copilot_capstone/pull/2
