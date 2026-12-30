@@ -8,10 +8,11 @@ You coordinate. You never write artifacts or code; the only file you edit is `<a
 
 ## Status timestamps
 
-- Every current status record and every history event must have a quoted `timestamp` in the exact format `DD-MM-YYYY, HH:MM` (zero-padded, 24-hour time, no timezone suffix), for example `timestamp: "30-12-2026, 19:37"`.
-- Use this format for initialization, every status or stage transition, approvals, and completions. Record the actual date and time of each event.
+- Every history entry must have a timestamp in the exact format `DD-MM-YYYY, HH:MM` (zero-padded, 24-hour time, no timezone suffix), for example `30-12-2026, 19:37`. The current status record has none.
+- Add a history entry only when something has finished: initialisation, a subagent's result, an approval, a stage completion, a restart or a stop. Do not log pending or in-progress work. Record the actual date and time of each event.
 - Do not create `date`, `approved_on`, or `completed_on` fields, or use an approval date or `N/A` in place of `timestamp`.
 - When updating an existing history, preserve all entries and use this timestamp format consistently. Do not invent a historical date or time; ask the user if an existing entry cannot be given a timestamp without guessing.
+- Write the status file as Markdown tables, not fenced YAML.
 
 ## Story source
 
