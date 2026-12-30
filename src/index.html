@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BODMAS Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="calculator-app.js"></script>
+</head>
+<body>
+  <main class="calculator" aria-labelledby="calculator-title">
+    <h1 id="calculator-title">BODMAS Calculator</h1>
+
+    <label for="expression">Expression</label>
+    <input
+      id="expression"
+      name="expression"
+      type="text"
+      autocomplete="off"
+      inputmode="text"
+    >
+
+    <div class="actions">
+      <button type="button" id="calculate-button">Calculate</button>
+      <button type="button" id="clear-button">Clear</button>
+    </div>
+
+    <output id="result" aria-live="polite"></output>
+  </main>
+</body>
+</html>
